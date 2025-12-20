@@ -21,6 +21,7 @@ import PptToPdf from "./pages/PptToPdf";
 import WatermarkPdf from "./pages/WatermarkPdf";
 import ReorderPdf from "./pages/ReorderPdf";
 import DeletePages from "./pages/DeletePages";
+import ProtectPdf from "./pages/ProtectPdf";
 import ComingSoon from "./pages/ComingSoon";
 import NotFound from "./pages/NotFound";
 
@@ -51,6 +52,7 @@ const App = () => (
           <Route path="/watermark-pdf" element={<WatermarkPdf />} />
           <Route path="/reorder-pdf" element={<ReorderPdf />} />
           <Route path="/delete-pages" element={<DeletePages />} />
+          <Route path="/protect-pdf" element={<ProtectPdf />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
