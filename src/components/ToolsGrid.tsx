@@ -12,7 +12,8 @@ import {
   FileSpreadsheet,
   Presentation,
   Image,
-  FileText
+  FileText,
+  Droplets
 } from "lucide-react";
 import ToolCard from "./ToolCard";
 
@@ -80,6 +81,14 @@ const popularTools = [
     colorClass: "text-tool-sign",
     bgColorClass: "bg-tool-sign/10",
     toolPath: "/sign-pdf",
+  },
+  {
+    icon: Droplets,
+    title: "Watermark PDF",
+    description: "Add text or image watermarks to your PDF documents.",
+    colorClass: "text-tool-convert",
+    bgColorClass: "bg-tool-convert/10",
+    toolPath: "/watermark-pdf",
   },
 ];
 
