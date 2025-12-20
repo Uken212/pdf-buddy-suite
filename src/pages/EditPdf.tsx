@@ -22,7 +22,6 @@ const EditPdf = () => {
   const [activeTool, setActiveTool] = useState<Tool>("select");
   const [activeColor, setActiveColor] = useState("#ff0000");
   const [strokeWidth, setStrokeWidth] = useState(2);
-  const [pdfArrayBuffer, setPdfArrayBuffer] = useState<ArrayBuffer | null>(null);
   const [canvasSize, setCanvasSize] = useState({ width: 600, height: 800 });
   
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -77,12 +76,11 @@ const EditPdf = () => {
       try {
         const file = files[0];
         const arrayBuffer = await file.arrayBuffer();
-        setPdfArrayBuffer(arrayBuffer);
         
-        const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+        const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(arrayBuffer) }).promise;
         setTotalPages(pdf.numPages);
         
-        await renderPage(pdf, currentPage);
+        await renderPage(currentPage);
       } catch (error) {
         console.error("Error loading PDF:", error);
         toast({
@@ -98,15 +96,10 @@ const EditPdf = () => {
 
   // Re-render when page changes
   useEffect(() => {
-    if (!pdfArrayBuffer) return;
+    if (files.length === 0) return;
 
-    const changePage = async () => {
-      const pdf = await pdfjsLib.getDocument({ data: pdfArrayBuffer }).promise;
-      await renderPage(pdf, currentPage);
-    };
-
-    changePage();
-  }, [currentPage, pdfArrayBuffer]);
+    renderPage(currentPage);
+  }, [currentPage]);
 
   const saveCurrentPageAnnotations = () => {
     if (!fabricCanvasRef.current) return;
@@ -118,11 +111,15 @@ const EditPdf = () => {
     annotationsRef.current.set(currentPage, objects);
   };
 
-  const renderPage = async (pdf: any, pageNum: number) => {
-    if (!fabricCanvasRef.current) return;
+  const renderPage = async (pageNum: number) => {
+    if (!fabricCanvasRef.current || files.length === 0) return;
 
     // Save current annotations before switching
     saveCurrentPageAnnotations();
+
+    // Read fresh data from file each time
+    const arrayBuffer = await files[0].arrayBuffer();
+    const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(arrayBuffer) }).promise;
 
     const page = await pdf.getPage(pageNum);
     const scale = 1.5;
@@ -265,7 +262,7 @@ const EditPdf = () => {
   };
 
   const downloadEditedPdf = async () => {
-    if (!pdfArrayBuffer || !fabricCanvasRef.current) {
+    if (files.length === 0 || !fabricCanvasRef.current) {
       toast({
         title: "No PDF loaded",
         description: "Please upload a PDF first.",
@@ -279,7 +276,8 @@ const EditPdf = () => {
       // Save current page annotations
       saveCurrentPageAnnotations();
 
-      const pdfDoc = await PDFDocument.load(pdfArrayBuffer);
+      const arrayBuffer = await files[0].arrayBuffer();
+      const pdfDoc = await PDFDocument.load(arrayBuffer);
       
       // Process each page with annotations
       for (const [pageNum, annotations] of annotationsRef.current.entries()) {
