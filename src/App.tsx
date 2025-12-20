@@ -20,6 +20,7 @@ import ExcelToPdf from "./pages/ExcelToPdf";
 import PptToPdf from "./pages/PptToPdf";
 import WatermarkPdf from "./pages/WatermarkPdf";
 import ReorderPdf from "./pages/ReorderPdf";
+import DeletePages from "./pages/DeletePages";
 import ComingSoon from "./pages/ComingSoon";
 import NotFound from "./pages/NotFound";
 
@@ -49,6 +50,7 @@ const App = () => (
           <Route path="/ppt-to-pdf" element={<PptToPdf />} />
           <Route path="/watermark-pdf" element={<WatermarkPdf />} />
           <Route path="/reorder-pdf" element={<ReorderPdf />} />
+          <Route path="/delete-pages" element={<DeletePages />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

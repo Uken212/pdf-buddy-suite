@@ -14,7 +14,8 @@ import {
   Image,
   FileText,
   Droplets,
-  ArrowUpDown
+  ArrowUpDown,
+  Trash2
 } from "lucide-react";
 import ToolCard from "./ToolCard";
 
@@ -98,6 +99,14 @@ const popularTools = [
     colorClass: "text-tool-rotate",
     bgColorClass: "bg-tool-rotate/10",
     toolPath: "/reorder-pdf",
+  },
+  {
+    icon: Trash2,
+    title: "Delete Pages",
+    description: "Remove specific pages from your PDF document.",
+    colorClass: "text-tool-unlock",
+    bgColorClass: "bg-tool-unlock/10",
+    toolPath: "/delete-pages",
   },
 ];
 
