@@ -15,6 +15,7 @@ import PdfToPng from "./pages/PdfToPng";
 import UnlockPdf from "./pages/UnlockPdf";
 import WordToPdf from "./pages/WordToPdf";
 import SignPdf from "./pages/SignPdf";
+import EditPdf from "./pages/EditPdf";
 import ComingSoon from "./pages/ComingSoon";
 import NotFound from "./pages/NotFound";
 
@@ -37,7 +38,7 @@ const App = () => (
           <Route path="/pdf-to-word" element={<PdfToWord />} />
           <Route path="/pdf-to-png" element={<PdfToPng />} />
           <Route path="/unlock-pdf" element={<UnlockPdf />} />
-          <Route path="/edit-pdf" element={<ComingSoon />} />
+          <Route path="/edit-pdf" element={<EditPdf />} />
           <Route path="/sign-pdf" element={<SignPdf />} />
           <Route path="/word-to-pdf" element={<WordToPdf />} />
           <Route path="/excel-to-pdf" element={<ComingSoon />} />
