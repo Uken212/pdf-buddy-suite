@@ -4,6 +4,11 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
+import MergePdf from "./pages/MergePdf";
+import SplitPdf from "./pages/SplitPdf";
+import RotatePdf from "./pages/RotatePdf";
+import JpgToPdf from "./pages/JpgToPdf";
+import ComingSoon from "./pages/ComingSoon";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -16,7 +21,20 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          <Route path="/merge-pdf" element={<MergePdf />} />
+          <Route path="/split-pdf" element={<SplitPdf />} />
+          <Route path="/rotate-pdf" element={<RotatePdf />} />
+          <Route path="/jpg-to-pdf" element={<JpgToPdf />} />
+          <Route path="/compress-pdf" element={<ComingSoon />} />
+          <Route path="/pdf-to-word" element={<ComingSoon />} />
+          <Route path="/unlock-pdf" element={<ComingSoon />} />
+          <Route path="/edit-pdf" element={<ComingSoon />} />
+          <Route path="/sign-pdf" element={<ComingSoon />} />
+          <Route path="/pdf-to-jpg" element={<ComingSoon />} />
+          <Route path="/word-to-pdf" element={<ComingSoon />} />
+          <Route path="/excel-to-pdf" element={<ComingSoon />} />
+          <Route path="/ppt-to-pdf" element={<ComingSoon />} />
+          <Route path="/pdf-to-png" element={<ComingSoon />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

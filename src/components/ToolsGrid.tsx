@@ -23,6 +23,7 @@ const popularTools = [
     description: "Combine multiple PDF files into one document quickly and easily.",
     colorClass: "text-tool-merge",
     bgColorClass: "bg-tool-merge/10",
+    toolPath: "/merge-pdf",
   },
   {
     icon: Scissors,
@@ -30,6 +31,7 @@ const popularTools = [
     description: "Separate one PDF into multiple files or extract specific pages.",
     colorClass: "text-tool-split",
     bgColorClass: "bg-tool-split/10",
+    toolPath: "/split-pdf",
   },
   {
     icon: FileDown,
@@ -37,6 +39,7 @@ const popularTools = [
     description: "Reduce file size while maintaining document quality.",
     colorClass: "text-tool-compress",
     bgColorClass: "bg-tool-compress/10",
+    toolPath: "/compress-pdf",
   },
   {
     icon: RefreshCw,
@@ -44,6 +47,7 @@ const popularTools = [
     description: "Convert PDF documents to editable Word files.",
     colorClass: "text-tool-convert",
     bgColorClass: "bg-tool-convert/10",
+    toolPath: "/pdf-to-word",
   },
   {
     icon: RotateCw,
@@ -51,6 +55,7 @@ const popularTools = [
     description: "Rotate pages in your PDF to the correct orientation.",
     colorClass: "text-tool-rotate",
     bgColorClass: "bg-tool-rotate/10",
+    toolPath: "/rotate-pdf",
   },
   {
     icon: Unlock,
@@ -58,6 +63,7 @@ const popularTools = [
     description: "Remove password protection from secured PDF files.",
     colorClass: "text-tool-unlock",
     bgColorClass: "bg-tool-unlock/10",
+    toolPath: "/unlock-pdf",
   },
   {
     icon: PenTool,
@@ -65,6 +71,7 @@ const popularTools = [
     description: "Add text, images, shapes, and annotations to your PDF.",
     colorClass: "text-tool-edit",
     bgColorClass: "bg-tool-edit/10",
+    toolPath: "/edit-pdf",
   },
   {
     icon: FileSignature,
@@ -72,6 +79,7 @@ const popularTools = [
     description: "Add your signature to PDF documents electronically.",
     colorClass: "text-tool-sign",
     bgColorClass: "bg-tool-sign/10",
+    toolPath: "/sign-pdf",
   },
 ];
 
@@ -82,6 +90,7 @@ const convertTools = [
     description: "Convert PDF pages to high-quality JPG images.",
     colorClass: "text-tool-merge",
     bgColorClass: "bg-tool-merge/10",
+    toolPath: "/pdf-to-jpg",
   },
   {
     icon: Image,
@@ -89,6 +98,7 @@ const convertTools = [
     description: "Transform JPG images into PDF documents.",
     colorClass: "text-tool-split",
     bgColorClass: "bg-tool-split/10",
+    toolPath: "/jpg-to-pdf",
   },
   {
     icon: FileType,
@@ -96,6 +106,7 @@ const convertTools = [
     description: "Convert Word documents to PDF format instantly.",
     colorClass: "text-tool-convert",
     bgColorClass: "bg-tool-convert/10",
+    toolPath: "/word-to-pdf",
   },
   {
     icon: FileSpreadsheet,
@@ -103,6 +114,7 @@ const convertTools = [
     description: "Transform Excel spreadsheets into PDF files.",
     colorClass: "text-tool-edit",
     bgColorClass: "bg-tool-edit/10",
+    toolPath: "/excel-to-pdf",
   },
   {
     icon: Presentation,
@@ -110,6 +122,7 @@ const convertTools = [
     description: "Convert PowerPoint presentations to PDF.",
     colorClass: "text-tool-rotate",
     bgColorClass: "bg-tool-rotate/10",
+    toolPath: "/ppt-to-pdf",
   },
   {
     icon: FileText,
@@ -117,6 +130,7 @@ const convertTools = [
     description: "Extract PDF pages as PNG images with transparency.",
     colorClass: "text-tool-unlock",
     bgColorClass: "bg-tool-unlock/10",
+    toolPath: "/pdf-to-png",
   },
 ];
 
@@ -156,7 +170,7 @@ const ToolsGrid = () => {
           </p>
         </div>
         
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:cols-3 gap-6">
           {convertTools.map((tool, index) => (
             <ToolCard key={tool.title} {...tool} delay={index * 50} />
           ))}
