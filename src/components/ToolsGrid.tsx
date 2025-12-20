@@ -15,7 +15,8 @@ import {
   FileText,
   Droplets,
   ArrowUpDown,
-  Trash2
+  Trash2,
+  Lock
 } from "lucide-react";
 import ToolCard from "./ToolCard";
 
@@ -107,6 +108,14 @@ const popularTools = [
     colorClass: "text-tool-unlock",
     bgColorClass: "bg-tool-unlock/10",
     toolPath: "/delete-pages",
+  },
+  {
+    icon: Lock,
+    title: "Protect PDF",
+    description: "Add password protection to your PDF documents.",
+    colorClass: "text-tool-edit",
+    bgColorClass: "bg-tool-edit/10",
+    toolPath: "/protect-pdf",
   },
 ];
 
