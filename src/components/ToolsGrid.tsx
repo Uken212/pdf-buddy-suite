@@ -13,7 +13,8 @@ import {
   Presentation,
   Image,
   FileText,
-  Droplets
+  Droplets,
+  ArrowUpDown
 } from "lucide-react";
 import ToolCard from "./ToolCard";
 
@@ -89,6 +90,14 @@ const popularTools = [
     colorClass: "text-tool-convert",
     bgColorClass: "bg-tool-convert/10",
     toolPath: "/watermark-pdf",
+  },
+  {
+    icon: ArrowUpDown,
+    title: "Reorder PDF",
+    description: "Drag and drop to rearrange pages in your PDF.",
+    colorClass: "text-tool-rotate",
+    bgColorClass: "bg-tool-rotate/10",
+    toolPath: "/reorder-pdf",
   },
 ];
 
