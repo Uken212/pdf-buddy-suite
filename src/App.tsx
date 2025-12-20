@@ -19,6 +19,7 @@ import EditPdf from "./pages/EditPdf";
 import ExcelToPdf from "./pages/ExcelToPdf";
 import PptToPdf from "./pages/PptToPdf";
 import WatermarkPdf from "./pages/WatermarkPdf";
+import ReorderPdf from "./pages/ReorderPdf";
 import ComingSoon from "./pages/ComingSoon";
 import NotFound from "./pages/NotFound";
 
@@ -47,6 +48,7 @@ const App = () => (
           <Route path="/excel-to-pdf" element={<ExcelToPdf />} />
           <Route path="/ppt-to-pdf" element={<PptToPdf />} />
           <Route path="/watermark-pdf" element={<WatermarkPdf />} />
+          <Route path="/reorder-pdf" element={<ReorderPdf />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
