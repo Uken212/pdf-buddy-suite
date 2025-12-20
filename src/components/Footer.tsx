@@ -1,4 +1,5 @@
 import { FileText, Heart } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   return (
@@ -7,12 +8,12 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           {/* Brand */}
           <div className="md:col-span-1">
-            <a href="/" className="flex items-center gap-2 mb-4">
+            <Link to="/" className="flex items-center gap-2 mb-4">
               <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
                 <FileText className="w-5 h-5 text-primary-foreground" />
               </div>
               <span className="font-bold text-xl">One Page Tools</span>
-            </a>
+            </Link>
             <p className="text-background/70 text-sm leading-relaxed">
               The ultimate suite of free online PDF tools. Work smarter, not harder.
             </p>
@@ -22,11 +23,11 @@ const Footer = () => {
           <div>
             <h4 className="font-semibold text-lg mb-4">PDF Tools</h4>
             <ul className="space-y-3">
-              <li><a href="#" className="text-background/70 hover:text-background transition-colors text-sm">Merge PDF</a></li>
-              <li><a href="#" className="text-background/70 hover:text-background transition-colors text-sm">Split PDF</a></li>
-              <li><a href="#" className="text-background/70 hover:text-background transition-colors text-sm">Compress PDF</a></li>
-              <li><a href="#" className="text-background/70 hover:text-background transition-colors text-sm">Edit PDF</a></li>
-              <li><a href="#" className="text-background/70 hover:text-background transition-colors text-sm">Sign PDF</a></li>
+              <li><Link to="/merge-pdf" className="text-background/70 hover:text-background transition-colors text-sm">Merge PDF</Link></li>
+              <li><Link to="/split-pdf" className="text-background/70 hover:text-background transition-colors text-sm">Split PDF</Link></li>
+              <li><Link to="/compress-pdf" className="text-background/70 hover:text-background transition-colors text-sm">Compress PDF</Link></li>
+              <li><Link to="/edit-pdf" className="text-background/70 hover:text-background transition-colors text-sm">Edit PDF</Link></li>
+              <li><Link to="/sign-pdf" className="text-background/70 hover:text-background transition-colors text-sm">Sign PDF</Link></li>
             </ul>
           </div>
 
@@ -34,11 +35,11 @@ const Footer = () => {
           <div>
             <h4 className="font-semibold text-lg mb-4">Convert</h4>
             <ul className="space-y-3">
-              <li><a href="#" className="text-background/70 hover:text-background transition-colors text-sm">PDF to Word</a></li>
-              <li><a href="#" className="text-background/70 hover:text-background transition-colors text-sm">PDF to JPG</a></li>
-              <li><a href="#" className="text-background/70 hover:text-background transition-colors text-sm">Word to PDF</a></li>
-              <li><a href="#" className="text-background/70 hover:text-background transition-colors text-sm">JPG to PDF</a></li>
-              <li><a href="#" className="text-background/70 hover:text-background transition-colors text-sm">Excel to PDF</a></li>
+              <li><Link to="/pdf-to-word" className="text-background/70 hover:text-background transition-colors text-sm">PDF to Word</Link></li>
+              <li><Link to="/pdf-to-jpg" className="text-background/70 hover:text-background transition-colors text-sm">PDF to JPG</Link></li>
+              <li><Link to="/word-to-pdf" className="text-background/70 hover:text-background transition-colors text-sm">Word to PDF</Link></li>
+              <li><Link to="/jpg-to-pdf" className="text-background/70 hover:text-background transition-colors text-sm">JPG to PDF</Link></li>
+              <li><Link to="/excel-to-pdf" className="text-background/70 hover:text-background transition-colors text-sm">Excel to PDF</Link></li>
             </ul>
           </div>
 
