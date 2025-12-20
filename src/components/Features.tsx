@@ -1,3 +1,4 @@
+import { forwardRef } from "react";
 import { Shield, Zap, Cloud, Lock, Globe, Heart } from "lucide-react";
 
 const features = [
@@ -33,9 +34,9 @@ const features = [
   },
 ];
 
-const Features = () => {
+const Features = forwardRef<HTMLElement>((_, ref) => {
   return (
-    <section id="optimize" className="py-20 md:py-28 bg-muted/30 scroll-mt-20">
+    <section ref={ref} id="optimize" className="py-20 md:py-28 bg-muted/30 scroll-mt-20">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <span className="inline-block px-4 py-1.5 bg-accent/20 text-accent-foreground rounded-full text-sm font-medium mb-4">
@@ -67,6 +68,8 @@ const Features = () => {
       </div>
     </section>
   );
-};
+});
+
+Features.displayName = "Features";
 
 export default Features;
