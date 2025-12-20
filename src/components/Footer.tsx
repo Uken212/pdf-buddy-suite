@@ -1,8 +1,9 @@
+import { forwardRef } from "react";
 import { FileText, Heart } from "lucide-react";
 
-const Footer = () => {
+const Footer = forwardRef<HTMLElement>((_, ref) => {
   return (
-    <footer id="organize" className="bg-foreground text-background py-16 scroll-mt-20">
+    <footer ref={ref} id="organize" className="bg-foreground text-background py-16 scroll-mt-20">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           {/* Brand */}
@@ -67,6 +68,8 @@ const Footer = () => {
       </div>
     </footer>
   );
-};
+});
+
+Footer.displayName = "Footer";
 
 export default Footer;
