@@ -8,6 +8,8 @@ import MergePdf from "./pages/MergePdf";
 import SplitPdf from "./pages/SplitPdf";
 import RotatePdf from "./pages/RotatePdf";
 import JpgToPdf from "./pages/JpgToPdf";
+import CompressPdf from "./pages/CompressPdf";
+import PdfToJpg from "./pages/PdfToJpg";
 import ComingSoon from "./pages/ComingSoon";
 import NotFound from "./pages/NotFound";
 
@@ -25,12 +27,12 @@ const App = () => (
           <Route path="/split-pdf" element={<SplitPdf />} />
           <Route path="/rotate-pdf" element={<RotatePdf />} />
           <Route path="/jpg-to-pdf" element={<JpgToPdf />} />
-          <Route path="/compress-pdf" element={<ComingSoon />} />
+          <Route path="/compress-pdf" element={<CompressPdf />} />
+          <Route path="/pdf-to-jpg" element={<PdfToJpg />} />
           <Route path="/pdf-to-word" element={<ComingSoon />} />
           <Route path="/unlock-pdf" element={<ComingSoon />} />
           <Route path="/edit-pdf" element={<ComingSoon />} />
           <Route path="/sign-pdf" element={<ComingSoon />} />
-          <Route path="/pdf-to-jpg" element={<ComingSoon />} />
           <Route path="/word-to-pdf" element={<ComingSoon />} />
           <Route path="/excel-to-pdf" element={<ComingSoon />} />
           <Route path="/ppt-to-pdf" element={<ComingSoon />} />
