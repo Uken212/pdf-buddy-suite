@@ -1,4 +1,5 @@
 import { LucideIcon } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 interface ToolCardProps {
   icon: LucideIcon;
@@ -7,11 +8,19 @@ interface ToolCardProps {
   colorClass: string;
   bgColorClass: string;
   delay?: number;
+  toolPath: string;
 }
 
-const ToolCard = ({ icon: Icon, title, description, colorClass, bgColorClass, delay = 0 }: ToolCardProps) => {
+const ToolCard = ({ icon: Icon, title, description, colorClass, bgColorClass, delay = 0, toolPath }: ToolCardProps) => {
+  const navigate = useNavigate();
+
+  const handleClick = () => {
+    navigate(toolPath);
+  };
+
   return (
     <div 
+      onClick={handleClick}
       className="group relative bg-card rounded-2xl p-6 shadow-card hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1 cursor-pointer border border-border/50 animate-fade-up"
       style={{ animationDelay: `${delay}ms` }}
     >
