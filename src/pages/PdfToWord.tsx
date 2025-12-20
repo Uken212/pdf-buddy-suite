@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { FileText, Download, Loader2 } from "lucide-react";
-import * as pdfjsLib from "pdfjs-dist";
+import { pdfjsLib } from "@/lib/pdfjs";
 import { Document, Packer, Paragraph, TextRun } from "docx";
 import { saveAs } from "file-saver";
 import ToolLayout from "@/components/ToolLayout";
@@ -8,8 +8,6 @@ import FileDropzone from "@/components/FileDropzone";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/hooks/use-toast";
 import { Progress } from "@/components/ui/progress";
-
-pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.0.379/pdf.worker.min.js`;
 
 const PdfToWord = () => {
   const [files, setFiles] = useState<File[]>([]);
