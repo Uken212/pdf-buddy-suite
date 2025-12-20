@@ -27,7 +27,11 @@ const Hero = () => {
           </p>
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16 animate-fade-up" style={{ animationDelay: '300ms' }}>
-            <Button size="lg" className="text-lg px-8 py-6 shadow-button hover:shadow-lg transition-all">
+            <Button 
+              size="lg" 
+              className="text-lg px-8 py-6 shadow-button hover:shadow-lg transition-all"
+              onClick={() => document.getElementById('tools')?.scrollIntoView({ behavior: 'smooth' })}
+            >
               Explore All Tools
               <ArrowDown className="w-5 h-5 ml-2" />
             </Button>
