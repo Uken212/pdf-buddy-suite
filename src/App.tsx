@@ -18,6 +18,7 @@ import SignPdf from "./pages/SignPdf";
 import EditPdf from "./pages/EditPdf";
 import ExcelToPdf from "./pages/ExcelToPdf";
 import PptToPdf from "./pages/PptToPdf";
+import WatermarkPdf from "./pages/WatermarkPdf";
 import ComingSoon from "./pages/ComingSoon";
 import NotFound from "./pages/NotFound";
 
@@ -45,6 +46,7 @@ const App = () => (
           <Route path="/word-to-pdf" element={<WordToPdf />} />
           <Route path="/excel-to-pdf" element={<ExcelToPdf />} />
           <Route path="/ppt-to-pdf" element={<PptToPdf />} />
+          <Route path="/watermark-pdf" element={<WatermarkPdf />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
