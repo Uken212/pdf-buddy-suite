@@ -10,6 +10,7 @@ import RotatePdf from "./pages/RotatePdf";
 import JpgToPdf from "./pages/JpgToPdf";
 import CompressPdf from "./pages/CompressPdf";
 import PdfToJpg from "./pages/PdfToJpg";
+import UnlockPdf from "./pages/UnlockPdf";
 import ComingSoon from "./pages/ComingSoon";
 import NotFound from "./pages/NotFound";
 
@@ -30,7 +31,7 @@ const App = () => (
           <Route path="/compress-pdf" element={<CompressPdf />} />
           <Route path="/pdf-to-jpg" element={<PdfToJpg />} />
           <Route path="/pdf-to-word" element={<ComingSoon />} />
-          <Route path="/unlock-pdf" element={<ComingSoon />} />
+          <Route path="/unlock-pdf" element={<UnlockPdf />} />
           <Route path="/edit-pdf" element={<ComingSoon />} />
           <Route path="/sign-pdf" element={<ComingSoon />} />
           <Route path="/word-to-pdf" element={<ComingSoon />} />
