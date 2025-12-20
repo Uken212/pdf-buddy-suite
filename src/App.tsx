@@ -13,6 +13,7 @@ import PdfToJpg from "./pages/PdfToJpg";
 import PdfToWord from "./pages/PdfToWord";
 import PdfToPng from "./pages/PdfToPng";
 import UnlockPdf from "./pages/UnlockPdf";
+import WordToPdf from "./pages/WordToPdf";
 import ComingSoon from "./pages/ComingSoon";
 import NotFound from "./pages/NotFound";
 
@@ -37,7 +38,7 @@ const App = () => (
           <Route path="/unlock-pdf" element={<UnlockPdf />} />
           <Route path="/edit-pdf" element={<ComingSoon />} />
           <Route path="/sign-pdf" element={<ComingSoon />} />
-          <Route path="/word-to-pdf" element={<ComingSoon />} />
+          <Route path="/word-to-pdf" element={<WordToPdf />} />
           <Route path="/excel-to-pdf" element={<ComingSoon />} />
           <Route path="/ppt-to-pdf" element={<ComingSoon />} />
           <Route path="*" element={<NotFound />} />
